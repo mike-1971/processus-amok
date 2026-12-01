@@ -155,24 +155,27 @@ function visavis(){
 /* ---------- scenarios ---------- */
 const Y0=172; // walking line near lower wall
 const S=[];
-S.push({id:'f2o',grp:'Mode fouille · 2 policiers',tab:'Ouverture',title:'Fouille à 2 – ouverture',sub:'Fiche 4 · mode fouille',world:corridorRoom(520,600),
+S.push({id:'f2o',grp:'Mode fouille – 2 policiers',tab:'Ouverture',title:'Fouille à 2 – ouverture',sub:'Fiche 4 · mode fouille',world:corridorRoom(520,600),
  steps:[
   {c:'Progression le long du mur : le **policier de tête** couvre le secteur avant, le **policier arrière** couvre les secteurs arrière et latéraux.',o:{R:[250,Y0,[180]],B:[284,Y0,[0]]}},
-  {c:'À la rencontre d\'une ouverture, le policier de tête **s\'écarte** et continue de couvrir l\'avant. Le policier arrière prend l\'ouverture en compte.',o:{R:[430,Y0,[40]],B:[478,124,[0]]}},
-  {c:'Le policier arrière arrive au palier et **fouille du regard** en direction de l\'ouverture. Le policier de tête se tient **à sa hauteur** pour passer.',o:{R:[505,180,[70]],B:[505,124,[0]]}},
-  {c:'Il **ouvre l\'angle de la pièce** depuis le palier pendant que le policier de tête passe et couvre l\'avant.',o:{R:[508,182,[60],[60,125]],B:[650,Y0,[0]]}},
-  {c:'Si nécessaire, le policier arrière **quittance dans la pièce**. Le policier de tête couvre les secteurs **avant et arrière**.',o:{R:[520,290,[90],[40,150]],B:[650,Y0,[0,180]]}},
-  {c:'Le binôme se reforme et **reprend la progression**.',o:{R:[690,Y0,[180]],B:[724,Y0,[0]]}}
+  {c:'Le binôme arrive à une ouverture. La tête **s\'arrête avant l\'encadrement**, sans le passer.',o:{R:[420,Y0,[180]],B:[470,Y0,[0]]}},
+  {c:'La tête **s\'écarte** pour laisser passer le policier arrière, qui se place au palier et **fouille du regard** dans l\'ouverture.',o:{R:[498,174,[70],null,null,0.35],B:[462,124,[0]]}},
+  {c:'Le policier arrière **ouvre l\'angle de la pièce** depuis le palier. La tête couvre l\'avant.',o:{R:[500,175,[60],[55,120]],B:[462,124,[0]]}},
+  {c:'Le policier arrière **contrôle la pièce** en y entrant par le milieu. La tête **se remet avant l\'encadrement**, contre le mur, et couvre **l\'avant et l\'arrière** jusqu\'à ce qu\'il ait fini.',o:{R:[560,300,[90],[30,150],[[535,158],[560,175]]],B:[486,Y0,[0,180],null,null,0.45]}},
+  {c:'La pièce est contrôlée : le policier arrière **annonce « OK »**. La tête reste avant l\'encadrement, en couverture.',say:{R:'OK'},o:{R:[560,300,[90]],B:[486,Y0,[0,180]]}},
+  {c:'La tête **passe l\'ouverture** et reprend la progression ; le policier arrière **ressort et s\'enquille derrière elle**.',o:{R:[666,Y0,[180],null,[[560,160],[590,158]],0.45],B:[700,Y0,[0]]}}
  ]});
-S.push({id:'f2s',grp:'Mode fouille · 2 policiers',tab:'Poignée à gauche',title:'Fouille à 2 – poignée à gauche',sub:'Fiche 4 · mode fouille',world:doorLockLeft(),
+S.push({id:'f2s',grp:'Mode fouille – 2 policiers',tab:'Poignée à gauche',title:'Fouille à 2 – poignée à gauche',sub:'Fiche 4 · mode fouille',world:doorLockLeft(),
  steps:[
   {c:'Progression le long du mur : le **policier de tête** couvre le secteur avant, le **policier arrière** couvre les secteurs arrière et latéraux.',door:180,o:{R:[250,Y0,[180]],B:[284,Y0,[0]]}},
   {c:'Le binôme arrive devant une **porte fermée**, poignée à gauche, qui s\'ouvre vers l\'intérieur. Les deux policiers **restent avant la porte**.',door:180,o:{R:[400,Y0,[180]],B:[450,Y0,[0]]}},
   {c:'Le binôme **s\'organise** : le policier arrière se place côté poignée, le policier de tête s\'écarte et couvre le couloir.',door:180,o:{R:[498,178,[60],null,null,0.35],B:[462,126,[0]]}},
   {c:'Le policier arrière **ouvre la porte** et fouille du regard depuis le seuil.',door:90,o:{R:[500,180,[70],[40,110]],B:[462,126,[0]]}},
-  {c:'Le policier arrière **entre par le milieu** de l\'ouverture. Le policier de tête **se place au bord du couloir**, contre le mur à côté de la porte, et couvre l\'avant et l\'arrière sans passer la porte.',door:90,o:{R:[560,305,[90],[45,135],[[540,186],[560,215]]],B:[488,Y0,[0,180]]}}
+  {c:'Le policier arrière **entre par le milieu** de l\'ouverture. Le policier de tête **se place au bord du couloir**, contre le mur à côté de la porte, et couvre l\'avant et l\'arrière sans passer la porte.',door:90,o:{R:[560,305,[90],[45,135],[[535,158],[560,175]]],B:[488,Y0,[0,180]]}},
+  {c:'La pièce est contrôlée : le policier arrière **annonce « OK »**. La tête reste en couverture.',door:90,say:{R:'OK'},o:{R:[560,305,[90]],B:[488,Y0,[0,180]]}},
+  {c:'La tête **passe la porte** et reprend la progression ; le policier arrière **ressort et s\'enquille derrière elle**.',door:90,o:{R:[640,Y0,[180],null,[[560,160],[590,158]],0.4],B:[690,Y0,[0]]}}
  ]});
-S.push({id:'f2p',grp:'Mode fouille · 2 policiers',tab:'Poignée à droite',title:'Fouille à 2 – poignée à droite',sub:'Fiche 4 · mode fouille',world:doorHandleRight(),
+S.push({id:'f2p',grp:'Mode fouille – 2 policiers',tab:'Poignée à droite',title:'Fouille à 2 – poignée à droite',sub:'Fiche 4 · mode fouille',world:doorHandleRight(),
  extra:'<span></span><span>Poignée à droite : le binôme <b>passe la porte</b> pour l\'ouvrir depuis le côté de la poignée.</span>',
  steps:[
   {c:'Progression le long du mur : le **policier de tête** couvre le secteur avant, le **policier arrière** couvre les secteurs arrière et latéraux.',door:0,o:{R:[250,Y0,[180]],B:[284,Y0,[0]]}},
@@ -184,26 +187,32 @@ S.push({id:'f2p',grp:'Mode fouille · 2 policiers',tab:'Poignée à droite',titl
   {c:'Il **entre par le milieu** de l\'ouverture et fouille la pièce. La tête reste contre le mur et couvre l\'avant et l\'arrière.',door:90,o:{R:[560,305,[90],[30,150],[[575,190],[560,225]]],B:[662,182,[0,180]]}},
   {c:'Il **ressort**, le binôme se reforme et **reprend la progression**.',door:90,o:{R:[720,Y0,[180],null,[[560,215],[600,175]]],B:[754,Y0,[0]]}}
  ]});
-S.push({id:'f4o',grp:'Mode fouille · 4 policiers',tab:'Ouverture',title:'Fouille à 4 – ouverture',sub:'Fiche 4 · mode fouille',world:corridorRoom(520,600),
+S.push({id:'f4o',grp:'Mode fouille – 4 policiers',tab:'Ouverture',title:'Fouille à 4 – ouverture',sub:'Fiche 4 · mode fouille',world:corridorRoom(520,600),
  extra:'<span></span><span>Par analogie, la fouille suit le même schéma à <b>5 policiers</b> : le policier de réserve permet de boucher les trous.</span>',
  steps:[
   {c:'Progression à 4 : **tête**, **central**, **appui** et **arrière** (secteur arrière).',o:{R:[190,Y0,[180]],Y:[224,Y0,[]],G:[258,Y0,[]],B:[292,Y0,[0]]}},
-  {c:'À l\'approche de l\'ouverture, la tête **s\'écarte** ; le policier central prend l\'ouverture en compte.',o:{R:[370,Y0,[180]],Y:[404,Y0,[]],G:[446,Y0,[40]],B:[478,124,[0]]}},
-  {c:'Le policier central se place au palier et **fouille du regard**.',o:{R:[390,Y0,[180]],Y:[430,Y0,[]],G:[505,180,[70]],B:[560,124,[0]]}},
-  {c:'Il **ouvre l\'angle de la pièce** ; la tête passe et couvre l\'avant.',o:{R:[400,Y0,[180]],Y:[460,Y0,[]],G:[508,182,[60],[60,125]],B:[650,Y0,[0]]}},
-  {c:'Si nécessaire, **quittance dans la pièce** : le policier central entre, l\'**appui** le suit. L\'arrière tient son secteur, la tête couvre l\'avant.',o:{R:[440,Y0,[180]],Y:[590,300,[45],null,[[560,205],[585,250]],0.45],G:[490,290,[135]],B:[650,Y0,[0]]}},
-  {c:'L\'équipe se reforme et **reprend la progression**.',o:{R:[600,Y0,[180]],Y:[634,Y0,[],null,[[600,240],[615,180]],0.5],G:[668,Y0,[],null,[[520,230],[600,172]]],B:[702,Y0,[0]]}}
+  {c:'À l\'approche de l\'ouverture, la tête **s\'écarte avant l\'encadrement** et couvre l\'avant.',o:{R:[360,Y0,[180]],Y:[396,Y0,[]],G:[432,Y0,[]],B:[478,126,[0]]}},
+  {c:'Le central **monte à la hauteur de la tête** et **couvre son flanc** (l\'ouverture). L\'appui se rapproche de l\'encadrement.',o:{R:[400,Y0,[180]],Y:[444,Y0,[]],G:[482,174,[60]],B:[482,126,[0]]}},
+  {c:'**Passage de l\'encadrement** côte à côte : la tête couvre l\'avant, le central couvre le flanc. L\'**appui** se place au bord de l\'ouverture, côté gauche ; l\'arrière couvre l\'arrière.',o:{R:[430,Y0,[180]],Y:[496,176,[60]],G:[630,174,[90]],B:[640,128,[0]]}},
+  {c:'La tête **se plaque contre le mur** et couvre l\'avant. Le central se place au bord de l\'ouverture, côté droit. Central et appui **fouillent du regard**.',o:{R:[430,Y0,[180]],Y:[498,176,[60],[40,110]],G:[606,178,[120],[70,140]],B:[662,182,[0]]}},
+  {c:'**Le central et l\'appui entrent** dans la pièce (en croisé) et la **fouillent**. La tête couvre l\'avant, l\'arrière l\'arrière.',o:{R:[430,Y0,[180]],Y:[645,285,[45],[5,80],[[545,190],[580,245]],0.35],G:[475,318,[135],[100,175],[[572,195],[565,330]]],B:[662,182,[0]]}},
+  {c:'La pièce est contrôlée : le central **annonce « OK »**.',say:{G:'OK'},o:{R:[430,Y0,[180]],Y:[645,285,[45]],G:[475,318,[135]],B:[662,182,[0]]}},
+  {c:'Le central et l\'appui **ressortent**, l\'équipe se reforme et **reprend la progression**.',o:{R:[640,Y0,[180],null,null,0.55],Y:[708,Y0,[],null,[[620,230],[640,175]]],G:[674,Y0,[],null,[[545,250],[570,165]],0.4],B:[744,Y0,[0]]}}
  ]});
-S.push({id:'f4s',grp:'Mode fouille · 4 policiers',tab:'Poignée à gauche',title:'Fouille à 4 – poignée à gauche',sub:'Fiche 4 · mode fouille',world:doorLockLeft(),
+S.push({id:'f4s',grp:'Mode fouille – 4 policiers',tab:'Poignée à gauche',title:'Fouille à 4 – poignée à gauche',sub:'Fiche 4 · mode fouille',world:doorLockLeft(),
  extra:'<span></span><span>Par analogie, la fouille suit le même schéma à <b>5 policiers</b> : le policier de réserve permet de boucher les trous.</span>',
  steps:[
   {c:'Progression à 4 : **tête**, **central**, **appui** et **arrière** (secteur arrière).',door:180,o:{R:[190,Y0,[180]],Y:[224,Y0,[]],G:[258,Y0,[]],B:[292,Y0,[0]]}},
-  {c:'L\'équipe arrive devant une **porte fermée**, poignée à gauche, qui s\'ouvre vers l\'intérieur. Tous **restent avant la porte**.',door:180,o:{R:[330,Y0,[180]],Y:[364,Y0,[]],G:[398,Y0,[]],B:[440,Y0,[0]]}},
-  {c:'L\'équipe **s\'organise** : le policier central se place côté poignée, l\'appui derrière lui. La tête s\'écarte et couvre le couloir, l\'arrière garde le secteur arrière.',door:180,o:{R:[372,Y0,[180]],Y:[452,178,[]],G:[498,178,[60]],B:[470,124,[0],null,[[440,130],[455,124]]]}},
-  {c:'Le policier central **ouvre la porte** et fouille du regard depuis le seuil.',door:90,o:{R:[372,Y0,[180]],Y:[452,178,[]],G:[500,180,[70],[40,110]],B:[470,124,[0]]}},
-  {c:'Le policier central **entre par le milieu**, l\'**appui** le suit et couvre l\'autre partie de la pièce. La tête **se place au bord du couloir** et couvre l\'avant ; la couverture arrière reste au policier arrière. Personne d\'autre ne passe la porte.',door:90,o:{R:[400,Y0,[180]],Y:[520,268,[135],[100,170],[[525,182],[545,215]],0.4],G:[580,305,[90],[30,90],[[540,186],[565,220]]],B:[488,Y0,[0],null,null,0.55]}}
+  {c:'L\'équipe arrive devant une **porte fermée**, poignée à gauche, qui s\'ouvre vers l\'intérieur. La tête **s\'écarte** avant la porte et couvre l\'avant.',door:180,o:{R:[360,Y0,[180]],Y:[396,Y0,[]],G:[432,Y0,[]],B:[478,126,[0]]}},
+  {c:'Le central **vient à la hauteur de la tête** et **couvre son flanc** (la porte).',door:180,o:{R:[400,Y0,[180]],Y:[444,Y0,[]],G:[482,174,[60]],B:[482,126,[0]]}},
+  {c:'**Passage de la porte** côte à côte : la tête couvre l\'avant, le central couvre le flanc. L\'**appui** se place **côté poignée** ; l\'arrière couvre l\'arrière.',door:180,o:{R:[430,Y0,[180]],Y:[496,178,[60]],G:[630,174,[90]],B:[640,128,[0]]}},
+  {c:'La tête **se plaque contre le mur** et couvre l\'avant. Le central se place de l\'autre côté de la porte.',door:180,o:{R:[430,Y0,[180]],Y:[496,178,[60]],G:[618,178,[120]],B:[662,182,[0]]}},
+  {c:'L\'**appui ouvre la porte** ; appui et central fouillent du regard depuis le seuil.',door:90,o:{R:[430,Y0,[180]],Y:[498,178,[70],[40,110]],G:[620,178,[115],[75,150]],B:[662,182,[0]]}},
+  {c:'L\'appui **entre**, le central **s\'enquille avec lui** dans la pièce (en croisé) et ils la **fouillent**. La tête couvre l\'avant, l\'arrière l\'arrière.',door:90,o:{R:[430,Y0,[180]],Y:[650,340,[45],[5,80],[[590,170],[530,310]]],G:[478,320,[135],[100,175],[[570,198],[560,330]],0.35],B:[662,182,[0]]}},
+  {c:'La pièce est contrôlée : le central **annonce « OK »**.',door:90,say:{G:'OK'},o:{R:[430,Y0,[180]],Y:[650,340,[45]],G:[478,320,[135]],B:[662,182,[0]]}},
+  {c:'Le central et l\'appui **ressortent**, l\'équipe se reforme et **reprend la progression**.',door:90,o:{R:[640,Y0,[180],null,null,0.6],Y:[708,Y0,[],null,[[520,300],[530,120]]],G:[674,Y0,[],null,[[545,250],[565,165]],0.4],B:[744,Y0,[0]]}}
  ]});
-S.push({id:'f4p',grp:'Mode fouille · 4 policiers',tab:'Poignée à droite',title:'Fouille à 4 – poignée à droite',sub:'Fiche 4 · mode fouille',world:doorHandleRight(),
+S.push({id:'f4p',grp:'Mode fouille – 4 policiers',tab:'Poignée à droite',title:'Fouille à 4 – poignée à droite',sub:'Fiche 4 · mode fouille',world:doorHandleRight(),
  extra:'<span></span><span>Poignée à droite : la tête et le central <b>passent la porte</b> ; l\'appui reste avant la porte. Entrée <b>en croisé</b>.</span>',
  steps:[
   {c:'Progression à 4 : **tête**, **central**, **appui** et **arrière** (secteur arrière).',door:0,o:{R:[190,Y0,[180]],Y:[224,Y0,[]],G:[258,Y0,[]],B:[292,Y0,[0]]}},
@@ -212,19 +221,22 @@ S.push({id:'f4p',grp:'Mode fouille · 4 policiers',tab:'Poignée à droite',titl
   {c:'**Passage de la porte** côte à côte : la tête passe, le central **couvre son flanc droit** (côté porte). L\'**appui reste avant la porte**, côté charnière, et l\'arrière couvre l\'arrière.',door:0,o:{R:[430,Y0,[180]],Y:[496,178,[60]],G:[630,174,[90]],B:[640,132,[0]]}},
   {c:'**Directement après**, la tête **se plaque contre le mur**, côté porte, et couvre l\'avant. Le central se place côté poignée.',door:0,o:{R:[430,Y0,[180]],Y:[496,178,[60]],G:[618,178,[125]],B:[662,182,[0]]}},
   {c:'Le policier central **ouvre la porte** ; central et appui fouillent du regard depuis chaque côté du seuil.',door:90,o:{R:[430,Y0,[180]],Y:[496,180,[70],[45,110]],G:[618,180,[110],[70,140]],B:[662,182,[0]]}},
-  {c:'**Entrée en croisé** : le central entre et part vers la gauche de la pièce, l\'appui entre juste après et part vers la droite. La tête reste **contre la paroi, côté porte**, et couvre l\'avant ; l\'arrière garde son secteur.',door:90,o:{R:[430,Y0,[180]],G:[482,330,[150],[110,190],[[572,195],[565,330]]],Y:[645,285,[45],[5,80],[[545,190],[580,245]],0.35],B:[662,182,[0]]}}
+  {c:'**Entrée en croisé** : le central entre et part vers la gauche de la pièce, l\'appui entre juste après et part vers la droite. La tête reste **contre la paroi, côté porte**, et couvre l\'avant ; l\'arrière garde son secteur.',door:90,o:{R:[430,Y0,[180]],G:[482,330,[150],[110,190],[[572,195],[565,330]]],Y:[645,285,[45],[5,80],[[545,190],[580,245]],0.35],B:[662,182,[0]]}},
+  {c:'La pièce est contrôlée : le central **annonce « OK »**. La tête et l\'arrière restent en couverture.',door:90,say:{G:'OK'},o:{R:[430,Y0,[180]],G:[482,330,[150]],Y:[645,285,[45]],B:[662,182,[0]]}},
+  {c:'**Fin de la manœuvre** : la tête reprend la progression, le central et l\'appui **ressortent et rejoignent la colonne**. Le policier arrière **ferme la marche**.',door:90,o:{B:[744,Y0,[0]],Y:[708,Y0,[],null,[[600,245],[625,175]],0.3],G:[674,Y0,[],null,[[565,335],[570,190]],0.45],R:[640,Y0,[180],null,null,0.6]}}
  ]});
-S.push({id:'v2',grp:'Situations particulières · 2 policiers',tab:'Vis-à-vis',title:'Vis-à-vis à 2 – ouvertures',sub:'Fiche 5 · situations particulières',world:visavis(),
- extra:'<b>2 policiers</b><span>1 dilemme à la fois : les pièces sont traitées l\'une après l\'autre, sans passer les ouvertures.</span>',
+S.push({id:'v2',grp:'Situations particulières – 2 policiers',tab:'Vis-à-vis',title:'Vis-à-vis à 2 – ouvertures',sub:'Fiche 5 · situations particulières',world:visavis(),
+  extra:'<b>2 policiers</b><span>1 dilemme à la fois : les pièces sont traitées l\'une après l\'autre, sans passer les ouvertures. Après la première pièce, <b>relève</b> : l\'arrière reprend la couverture du couloir, la tête fouille la seconde pièce.</span>',
  steps:[
   {c:'Progression vers deux **ouvertures en vis-à-vis** : la tête couvre l\'avant, l\'arrière couvre l\'arrière.',o:{R:[300,210,[180]],B:[334,210,[0]]}},
   {c:'Le binôme **s\'arrête avant les ouvertures**, sans les passer. Dès que le policier arrière se prépare à entrer, la tête, **au milieu du couloir**, couvre déjà **l\'avant et l\'arrière** ; le policier arrière se tourne vers la première pièce.',o:{R:[503,262,[40],null,[[330,268],[440,264]]],B:[470,210,[0,180]]}},
   {c:'Le policier arrière **entre dans la première pièce** par le milieu de l\'ouverture et la fouille. Une fois qu\'il est entré, la tête **se colle contre le mur**.',o:{R:[560,350,[90],[25,155],[[555,255],[560,290]]],B:[488,262,[0,180],null,null,0.6]}},
-  {c:'Il **ressort** et **passe derrière la tête**, qui reste contre le mur et couvre l\'avant et l\'arrière.',o:{R:[436,212,[-30],null,[[560,215],[520,195]]],B:[488,262,[0,180]]}},
-  {c:'Le policier arrière **entre dans la seconde pièce** par le milieu de l\'ouverture et la fouille.',o:{R:[560,72,[-90],[-155,-25],[[500,180],[560,170]]],B:[488,262,[0,180]]}},
-  {c:'Il **ressort**, le binôme se reforme et **reprend la progression**.',o:{R:[620,210,[180],null,[[560,130],[565,205]]],B:[654,210,[0]]}}
+  {c:'La pièce est fouillée : le policier arrière **ressort** et se place **contre le mur, à côté de la tête**.',o:{R:[542,262,[180],null,[[560,310],[555,275]]],B:[488,262,[0,180]]}},
+  {c:'**Relève** : le policier arrière **reprend la couverture du couloir** (avant et arrière) contre le mur ; la tête se place pour la **pièce de l\'autre côté**.',o:{R:[488,262,[0,180],null,null,0.4],B:[503,158,[-40]]}},
+  {c:'La tête **entre dans la seconde pièce** par le milieu de l\'ouverture et la fouille. Le policier arrière couvre l\'avant et l\'arrière.',o:{R:[488,262,[0,180]],B:[560,72,[-90],[-155,-25],[[555,150],[560,120]]]}},
+  {c:'Elle **ressort**, le binôme se reforme et **reprend la progression**.',o:{R:[620,210,[180],null,null,0.45],B:[654,210,[0],null,[[560,130],[600,205]]]}}
  ]});
-S.push({id:'v2d',grp:'Situations particulières · 2 policiers',tab:'Vis-à-vis · portes poignée à droite',title:'Vis-à-vis à 2 – portes poignée à droite',sub:'Fiche 5 · situations particulières',world:visavisDoors(),
+S.push({id:'v2d',grp:'Situations particulières – 2 policiers',tab:'Vis-à-vis · portes poignée à droite',title:'Vis-à-vis à 2 – portes poignée à droite',sub:'Fiche 5 · situations particulières',world:visavisDoors(),
  extra:'<b>2 policiers</b><span>Poignées à droite : le binôme <b>passe les deux portes</b> en couvrant temporairement les flancs, puis traite les pièces l\'une après l\'autre.</span>',
  steps:[
   {c:'Progression vers deux **portes fermées en vis-à-vis**, poignées à droite : la tête couvre l\'avant, l\'arrière couvre l\'arrière.',doors:[0,0],o:{R:[300,210,[180]],B:[334,210,[0]]}},
@@ -237,7 +249,7 @@ S.push({id:'v2d',grp:'Situations particulières · 2 policiers',tab:'Vis-à-vis 
   {c:'Le policier arrière **entre dans la seconde pièce** par le milieu et la fouille. La tête couvre toujours l\'avant et l\'arrière.',doors:[90,-90],o:{R:[560,72,[-90],[-155,-25],[[575,150],[560,120]]],B:[668,262,[0,180]]}},
   {c:'Il **ressort**, le binôme se reforme et **reprend la progression**.',doors:[90,-90],o:{R:[720,210,[180],null,[[560,130],[600,205]]],B:[754,210,[0]]}}
  ]});
-S.push({id:'v4',grp:'Situations particulières · 4 policiers',tab:'Vis-à-vis',title:'Vis-à-vis à 4 – ouvertures',sub:'Fiche 5 · situations particulières',world:visavis(),
+S.push({id:'v4',grp:'Situations particulières – 4 policiers',tab:'Vis-à-vis',title:'Vis-à-vis à 4 – ouvertures',sub:'Fiche 5 · situations particulières',world:visavis(),
  extra:'<b>4 policiers</b><span>Couverture latérale, ouverture des angles, fouille du regard et quittance en simultané ou consécutivement, <b>plus couverture arrière</b>.</span>',
  steps:[
   {c:'Progression à 4 vers deux **ouvertures en vis-à-vis** : tête, central, appui et arrière.',o:{R:[230,210,[180]],Y:[264,210,[]],G:[298,210,[]],B:[332,210,[0]]}},
@@ -246,7 +258,7 @@ S.push({id:'v4',grp:'Situations particulières · 4 policiers',tab:'Vis-à-vis',
   {c:'**Quittance simultanée** : le central entre dans la pièce du bas, l\'appui dans la pièce du haut, chacun par le milieu. Une fois qu\'ils sont entrés, la tête **se colle contre le mur** et couvre l\'avant ; l\'arrière **se met aussi contre le mur** et garde la **couverture arrière**.',o:{R:[430,158,[180],null,null,0.6],Y:[560,72,[-90],[-155,-25],[[555,150],[560,120]]],G:[560,350,[90],[25,155],[[555,270],[560,300]]],B:[488,262,[0],null,null,0.6]}},
   {c:'Le central et l\'appui **ressortent**, l\'équipe se reforme et **reprend la progression**.',o:{R:[540,210,[180],null,[[450,190],[500,210]]],Y:[574,210,[],null,[[560,130],[560,195]],0.25],G:[612,210,[],null,[[560,290],[590,225]],0.5],B:[650,210,[0],null,[[530,245],[600,212]]]}}
  ]});
-S.push({id:'v4d',grp:'Situations particulières · 4 policiers',tab:'Vis-à-vis · portes poignée à droite',title:'Vis-à-vis à 4 – portes poignée à droite',sub:'Fiche 5 · situations particulières',world:visavisDoors(),
+S.push({id:'v4d',grp:'Situations particulières – 4 policiers',tab:'Vis-à-vis · portes poignée à droite',title:'Vis-à-vis à 4 – portes poignée à droite',sub:'Fiche 5 · situations particulières',world:visavisDoors(),
  extra:'<b>4 policiers</b><span>Poignées à droite : la tête, le central et l\'appui <b>passent les portes</b> en couvrant les flancs ; l\'arrière reste avant les portes. Quittance simultanée, <b>plus couverture arrière</b>.</span>',
  steps:[
   {c:'Progression à 4 vers deux **portes fermées en vis-à-vis**, poignées à droite.',doors:[0,0],o:{R:[230,210,[180]],Y:[264,210,[]],G:[298,210,[]],B:[332,210,[0]]}},
@@ -258,7 +270,7 @@ S.push({id:'v4d',grp:'Situations particulières · 4 policiers',tab:'Vis-à-vis 
   {c:'Le central et l\'appui **ressortent**, l\'équipe se reforme et **reprend la progression**.',doors:[90,-90],o:{R:[640,210,[180],null,[[470,200],[580,210]],0.6],Y:[712,210,[],null,[[560,130],[640,195]]],G:[676,210,[],null,[[560,290],[620,225]],0.55],B:[760,210,[0],null,[[720,245],[740,212]]]}}
  ]});
 
-S.push({id:'c2o',grp:'Mode contact · 2 policiers',tab:'Ouverture',title:'Contact à 2 – ouverture',sub:'Fiche 6 · mode contact',world:corridorRoom(520,600),
+S.push({id:'c2o',grp:'Mode contact – 2 policiers',tab:'Ouverture',title:'Contact à 2 – ouverture',sub:'Fiche 6 · mode contact',world:corridorRoom(520,600),
  extra:'<span></span><span>Mode contact : progression vers la menace, <b>sans entrer dans les pièces</b>. Les ouvertures sont couvertes au passage.</span>',
  steps:[
   {c:'Progression en mode contact : la **tête** couvre le secteur avant, l\'**arrière** couvre les secteurs arrière et latéraux.',o:{R:[250,Y0,[180]],B:[284,Y0,[0]]}},
@@ -267,7 +279,7 @@ S.push({id:'c2o',grp:'Mode contact · 2 policiers',tab:'Ouverture',title:'Contac
   {c:'Une fois l\'ouverture passée, l\'arrière **reprend le secteur** de l\'ouverture dans son dos ; la tête couvre l\'avant.',o:{R:[650,Y0,[140]],B:[690,124,[0]]}},
   {c:'Le binôme reprend sa formation et **poursuit la progression** vers la menace.',o:{R:[730,Y0,[180]],B:[764,Y0,[0]]}}
  ]});
-S.push({id:'c2v',grp:'Mode contact · 2 policiers',tab:'Vis-à-vis',title:'Contact à 2 – ouvertures en vis-à-vis',sub:'Fiche 6 · mode contact',world:visavis(),
+S.push({id:'c2v',grp:'Mode contact – 2 policiers',tab:'Vis-à-vis',title:'Contact à 2 – ouvertures en vis-à-vis',sub:'Fiche 6 · mode contact',world:visavis(),
  extra:'<span></span><span><b>Ouvertures simultanées</b> : les deux policiers couvrent les secteurs latéraux.</span>',
  steps:[
   {c:'Progression en mode contact : la **tête** couvre l\'avant, l\'**arrière** couvre l\'arrière et les secteurs latéraux.',o:{R:[300,210,[180]],B:[334,210,[0]]}},
@@ -276,23 +288,23 @@ S.push({id:'c2v',grp:'Mode contact · 2 policiers',tab:'Vis-à-vis',title:'Conta
   {c:'Une fois passées, la tête reprend **l\'avant** ; l\'arrière **reprend les deux ouvertures** dans son dos.',o:{R:[630,220,[145,-145]],B:[680,200,[0]]}},
   {c:'Le binôme reprend sa formation et **poursuit la progression**.',o:{R:[730,210,[180]],B:[764,210,[0]]}}
  ]});
-S.push({id:'c4o',grp:'Mode contact · 4 policiers',tab:'Ouverture',title:'Contact à 4 – ouverture',sub:'Fiche 6 · mode contact',world:corridorRoom(520,600),
+S.push({id:'c4o',grp:'Mode contact – 4 policiers',tab:'Ouverture',title:'Contact à 4 – ouverture',sub:'Fiche 6 · mode contact',world:corridorRoom(520,600),
  extra:'<span></span><span>Dispositif en losange : <b>tête</b> devant, <b>latéraux</b> (central et appui) sur les côtés, <b>arrière</b> derrière. Personne n\'entre dans les pièces.</span>',
  steps:[
   {c:'Progression en **losange** : la tête couvre l\'avant, les latéraux couvrent les secteurs latéraux, l\'arrière couvre l\'arrière.',o:{R:[230,144,[180]],Y:[260,108,[-90]],G:[260,180,[90]],B:[290,144,[0]]}},
-  {c:'À la rencontre de l\'ouverture, la tête **s\'écarte** et couvre l\'avant ; le **latéral côté ouverture** oriente son secteur vers elle.',o:{R:[420,144,[180]],Y:[452,108,[-90]],G:[462,180,[45]],B:[492,140,[0]]}},
-  {c:'**Passage de l\'ouverture** : le latéral **couvre l\'ouverture** sans y entrer, la tête couvre l\'avant, l\'arrière couvre l\'arrière.',o:{R:[510,144,[180]],Y:[540,108,[-90]],G:[560,180,[90]],B:[590,140,[0]]}},
-  {c:'Une fois passée, l\'**arrière reprend le secteur** de l\'ouverture ; les latéraux reprennent leurs secteurs.',o:{R:[630,154,[140]],Y:[660,108,[-90]],G:[670,180,[90]],B:[700,144,[0]]}},
-  {c:'L\'équipe reprend le losange et **poursuit la progression** vers la menace.',o:{R:[710,144,[180]],Y:[740,108,[-90]],G:[740,180,[90]],B:[770,144,[0]]}}
+  {c:'À l\'approche de l\'ouverture, les **latéraux remontent** à la hauteur de la tête : la tête se retrouve **entre eux**. Le latéral côté ouverture oriente son secteur vers elle.',o:{R:[430,144,[180]],Y:[470,108,[-90]],G:[470,180,[60]],B:[470,144,[0]]}},
+  {c:'**Passage des encadrements** : la tête passe **entre les deux latéraux**, qui couvrent ses flancs ; le latéral côté ouverture **couvre l\'ouverture** sans y entrer. L\'arrière couvre l\'arrière.',o:{R:[515,144,[180]],Y:[560,108,[-90]],G:[560,180,[90]],B:[560,144,[0]]}},
+  {c:'Une fois passés, l\'équipe **reforme le losange** : la tête reprend l\'avant, les latéraux se replacent sur les côtés, l\'**arrière reprend le secteur** de l\'ouverture.',o:{R:[612,144,[135]],Y:[645,108,[-90]],G:[645,180,[90]],B:[680,144,[0]]}},
+  {c:'L\'équipe **poursuit la progression** en losange vers la menace.',o:{R:[710,144,[180]],Y:[740,108,[-90]],G:[740,180,[90]],B:[770,144,[0]]}}
  ]});
-S.push({id:'c4v',grp:'Mode contact · 4 policiers',tab:'Vis-à-vis',title:'Contact à 4 – ouvertures en vis-à-vis',sub:'Fiche 6 · mode contact',world:visavis(),
+S.push({id:'c4v',grp:'Mode contact – 4 policiers',tab:'Vis-à-vis',title:'Contact à 4 – ouvertures en vis-à-vis',sub:'Fiche 6 · mode contact',world:visavis(),
  extra:'<span></span><span><b>Ouvertures simultanées</b> : les latéraux couvrent chacun l\'ouverture de leur côté.</span>',
  steps:[
   {c:'Progression en **losange** : la tête couvre l\'avant, les latéraux les côtés, l\'arrière l\'arrière.',o:{R:[250,210,[180]],Y:[284,168,[-90]],G:[284,252,[90]],B:[318,210,[0]]}},
-  {c:'Deux **ouvertures en vis-à-vis** : chaque latéral oriente son secteur vers l\'ouverture de son côté.',o:{R:[420,210,[180]],Y:[460,168,[-45]],G:[460,252,[45]],B:[500,210,[0]]}},
-  {c:'**Passage simultané** : l\'appui couvre l\'ouverture du haut, le central celle du bas. La tête couvre l\'avant, l\'arrière l\'arrière. Personne n\'entre.',o:{R:[520,210,[180]],Y:[560,168,[-90]],G:[560,252,[90]],B:[600,210,[0]]}},
-  {c:'Une fois passées, l\'**arrière reprend les deux ouvertures** dans son dos ; les latéraux reprennent leurs secteurs.',o:{R:[630,210,[145,-145]],Y:[670,168,[-90]],G:[670,252,[90]],B:[710,210,[0]]}},
-  {c:'L\'équipe reprend le losange et **poursuit la progression**.',o:{R:[700,210,[180]],Y:[734,168,[-90]],G:[734,252,[90]],B:[768,210,[0]]}}
+  {c:'À l\'approche des **ouvertures en vis-à-vis**, les **latéraux remontent** à la hauteur de la tête : la tête se retrouve **entre eux**. Chaque latéral oriente son secteur vers l\'ouverture de son côté.',o:{R:[440,210,[180]],Y:[480,168,[-45]],G:[480,252,[45]],B:[480,210,[0]]}},
+  {c:'**Passage des encadrements** : la tête passe **entre les deux latéraux**, qui couvrent ses flancs ; l\'appui couvre l\'ouverture du haut, le central celle du bas. L\'arrière couvre l\'arrière. Personne n\'entre.',o:{R:[515,210,[180]],Y:[560,168,[-90]],G:[560,252,[90]],B:[560,210,[0]]}},
+  {c:'Une fois passés, l\'équipe **reforme le losange** : la tête reprend l\'avant, les latéraux se replacent sur les côtés, l\'**arrière reprend les deux ouvertures** dans son dos.',o:{R:[618,210,[145,-145]],Y:[655,168,[-90]],G:[655,252,[90]],B:[690,210,[0]]}},
+  {c:'L\'équipe **poursuit la progression** en losange.',o:{R:[700,210,[180]],Y:[734,168,[-90]],G:[734,252,[90]],B:[768,210,[0]]}}
  ]});
 
 /* ---------- rendering ---------- */
@@ -323,7 +335,8 @@ function drawWorld(sc){
     const g=el('g',{},layer);
     cones[k]=[0,1].map(()=>el('polygon',{points:'',fill:COL[k],'fill-opacity':.18,stroke:COL[k],'stroke-width':2.5,'stroke-linejoin':'round'},g));
     const c=el('circle',{r:17,fill:COL[k],stroke:'#fff','stroke-width':3},g);
-    off[k]={g,c};
+    const sg=el('g',{opacity:0},layer);const sr=el('rect',{x:0,y:0,width:46,height:26,rx:8,fill:NAVY},sg);const stt=el('text',{x:23,y:18,'text-anchor':'middle','font-family':'Barlow Condensed, sans-serif','font-weight':700,'font-size':17,fill:'#FFC400'},sg);
+    off[k]={g,c,sg,stt};
   });
 }
 function conePts(x,y,a){const t=a*Math.PI/180,ux=Math.cos(t),uy=Math.sin(t),px=-uy,py=ux,r=17;
@@ -342,6 +355,7 @@ function render(now){
     let x=x0+(x1-x0)*ek,y=y0+(y1-y0)*ek;
     if(via&&prev){const u=1-ek;if(Array.isArray(via[0])){const[c1,c2]=via;x=u*u*u*x0+3*u*u*ek*c1[0]+3*u*ek*ek*c2[0]+ek*ek*ek*x1;y=u*u*u*y0+3*u*u*ek*c1[1]+3*u*ek*ek*c2[1]+ek*ek*ek*y1;}else{x=u*u*x0+2*u*ek*via[0]+ek*ek*x1;y=u*u*y0+2*u*ek*via[1]+ek*ek*y1;}}
     off[k].c.setAttribute('cx',x);off[k].c.setAttribute('cy',y);
+    const say=st.say&&st.say[k];if(say){off[k].stt.textContent=say;off[k].sg.setAttribute('transform',`translate(${x-62} ${y-44})`);off[k].sg.setAttribute('opacity',Math.min(1,el_/600));}else off[k].sg.setAttribute('opacity',0);
     for(let i=0;i<2;i++){
       const pc=cones[k][i]; const has1=a1[i]!==undefined, has0=a0[i]!==undefined;
       if(!has1&&!has0){pc.setAttribute('opacity',0);continue}
@@ -363,7 +377,7 @@ function render(now){
 }
 function ui(){
   const sc=S[cur];
-  document.getElementById('title').textContent=sc.title;
+  document.getElementById('title').textContent=sc.grp+' – '+sc.tab;
   document.getElementById('sub').textContent=sc.sub;
   document.getElementById('num').textContent=step+1;
   document.getElementById('of').textContent=`Étape ${step+1} / ${sc.steps.length}`;
@@ -374,7 +388,7 @@ function ui(){
   const dots=document.getElementById('dots');dots.innerHTML='';
   sc.steps.forEach((s,i)=>{const b=document.createElement('button');b.className='dot';b.type='button';b.textContent=i+1;b.setAttribute('aria-label','Étape '+(i+1));if(i===step)b.setAttribute('aria-current','step');b.onclick=()=>{go(i,true)};dots.appendChild(b)});
   document.querySelectorAll('.tab').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur));const pk=document.getElementById('pick');if(pk&&pk.value!=String(cur))pk.value=cur;
-  svg.setAttribute('aria-label',sc.title+' – étape '+(step+1)+' : '+sc.steps[step].c.replace(/\*\*/g,''));
+  svg.setAttribute('aria-label',sc.grp+' – '+sc.tab+' – étape '+(step+1)+' : '+sc.steps[step].c.replace(/\*\*/g,''));
 }
 function go(i,animate,noAnim){from=(animate&&!noAnim)?S[cur].steps[step]:null;step=i;t0=performance.now();ui()}
 function setScenario(i){cur=i;step=0;from=null;drawWorld(S[cur]);t0=performance.now();ui()}
@@ -382,7 +396,7 @@ const tabs=document.getElementById('tabs');let row=null,lastG='';
 S.forEach((s,i)=>{if(s.grp!==lastG){row=document.createElement('div');row.className='trow';const g=document.createElement('span');g.className='grp';g.textContent=s.grp;row.appendChild(g);tabs.appendChild(row);lastG=s.grp}
   const b=document.createElement('button');b.className='tab';b.type='button';b.textContent=s.tab;b.onclick=()=>setScenario(i);row.appendChild(b)});
 const pick=document.getElementById('pick');let og=null,lg='';
-S.forEach((sc,i)=>{if(sc.grp!==lg){og=document.createElement('optgroup');og.label=sc.grp;pick.appendChild(og);lg=sc.grp}const op=document.createElement('option');op.value=i;op.textContent=sc.grp.replace('Mode fouille','Fouille').replace('Mode contact','Contact').replace('Situations particulières','Situations').replace(' · ',' ').replace(' policiers',' pol.')+' – '+sc.tab;og.appendChild(op)});
+S.forEach((sc,i)=>{if(sc.grp!==lg){og=document.createElement('optgroup');og.label=sc.grp;pick.appendChild(og);lg=sc.grp}const op=document.createElement('option');op.value=i;op.textContent=sc.grp+' – '+sc.tab;og.appendChild(op)});
 pick.onchange=()=>setScenario(+pick.value);
 function fitView(){const m=window.innerWidth<=700;svg.setAttribute('viewBox',m?'160 0 660 440':'0 0 1000 440')}
 window.addEventListener('resize',fitView);fitView();
