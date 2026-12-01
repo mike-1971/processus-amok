@@ -57,6 +57,37 @@ label.speed{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-w
 footer{display:flex;justify-content:space-between;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--muted);max-width:1240px;margin:0 auto;padding:0 24px 24px}
 @media (max-width:900px){.stage{grid-template-columns:1fr}.view{border-right:0;border-bottom:2px solid var(--line)}header{grid-template-columns:1fr;text-align:center}.pill{display:none}header img{opacity:.25}}
 
+/* ---- tablette (iPad) : tout l'écran, sans défilement ---- */
+@media (min-width:701px) and (max-width:1400px) and (pointer:coarse){
+html,body{height:100%}
+body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{min-height:0;padding:10px 20px}
+header .kicker{display:none}
+header h1{font-size:30px;margin:0}
+header img{width:84px;height:84px;top:-8px}
+.stripe{flex-shrink:0}
+main{flex:1;min-height:0;width:100%;max-width:none;padding:12px 18px 12px;gap:10px;display:flex;flex-direction:column}
+.tabs{display:none}
+.pickwrap{display:flex;flex-shrink:0}.pickwrap span{display:none}
+.pick{min-height:50px;font-size:18px}
+.stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(0,1fr)}
+.view{display:flex;align-items:center;justify-content:center;min-height:0;border-right:2px solid var(--line);border-bottom:0}
+.view svg{width:100%;height:100%;max-height:100%}
+.side{min-height:0;overflow:auto;padding:16px 18px;gap:12px}
+.side h2{font-size:26px}
+.cap{min-height:0;font-size:17px}
+.btn{min-height:48px;font-size:16px}.dot{width:40px;height:40px;font-size:14px}
+.legend{flex-shrink:0;padding:8px 14px;font-size:13px}.legend .kbd{display:none}
+footer{display:none}
+}
+@media (min-width:701px) and (max-width:1400px) and (pointer:coarse) and (orientation:portrait){
+.stage{display:flex;flex-direction:column}
+.view{flex:0 0 auto;border-right:0;border-bottom:2px solid var(--line)}
+.view svg{height:auto}
+.side{flex:1}
+.side h2{font-size:30px}
+.cap{font-size:19px}
+}
 @media (max-width:700px){
 html,body{height:100%}
 body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -274,9 +305,9 @@ S.push({id:'c2o',grp:'Mode contact – 2 policiers',tab:'Ouverture',title:'Conta
  extra:'<span></span><span>Mode contact : progression vers la menace, <b>sans entrer dans les pièces</b>. Les ouvertures sont couvertes au passage.</span>',
  steps:[
   {c:'Progression en mode contact : la **tête** couvre le secteur avant, l\'**arrière** couvre les secteurs arrière et latéraux.',o:{R:[250,Y0,[180]],B:[284,Y0,[0]]}},
-  {c:'À la rencontre d\'une ouverture, la tête **s\'écarte** et continue de couvrir l\'avant ; l\'arrière oriente son secteur vers l\'ouverture.',o:{R:[440,Y0,[45]],B:[478,124,[0]]}},
-  {c:'**Passage de l\'ouverture** : la tête couvre l\'avant, l\'arrière **couvre l\'ouverture** sans y entrer.',o:{R:[555,170,[90]],B:[590,124,[0]]}},
-  {c:'Une fois l\'ouverture passée, l\'arrière **reprend le secteur** de l\'ouverture dans son dos ; la tête couvre l\'avant.',o:{R:[650,Y0,[140]],B:[690,124,[0]]}},
+  {c:'À l\'approche de l\'ouverture, la tête **s\'écarte** et continue de couvrir l\'avant ; l\'arrière **se met à sa hauteur**, côté ouverture, pour **protéger son flanc**.',o:{R:[478,172,[45],null,null,0.35],B:[478,124,[0]]}},
+  {c:'**Passage de l\'ouverture côte à côte** : la tête couvre l\'avant, l\'arrière **couvre l\'ouverture** et le flanc de la tête, sans y entrer.',o:{R:[560,172,[90]],B:[560,124,[0]]}},
+  {c:'Une fois l\'ouverture passée, l\'arrière **se remet derrière** la tête et **reprend le secteur** de l\'ouverture dans son dos.',o:{R:[625,Y0,[140],null,null,0.3],B:[680,124,[0]]}},
   {c:'Le binôme reprend sa formation et **poursuit la progression** vers la menace.',o:{R:[730,Y0,[180]],B:[764,Y0,[0]]}}
  ]});
 S.push({id:'c2v',grp:'Mode contact – 2 policiers',tab:'Vis-à-vis',title:'Contact à 2 – ouvertures en vis-à-vis',sub:'Fiche 6 · mode contact',world:visavis(),
@@ -398,7 +429,7 @@ S.forEach((s,i)=>{if(s.grp!==lastG){row=document.createElement('div');row.classN
 const pick=document.getElementById('pick');let og=null,lg='';
 S.forEach((sc,i)=>{if(sc.grp!==lg){og=document.createElement('optgroup');og.label=sc.grp;pick.appendChild(og);lg=sc.grp}const op=document.createElement('option');op.value=i;op.textContent=sc.grp+' – '+sc.tab;og.appendChild(op)});
 pick.onchange=()=>setScenario(+pick.value);
-function fitView(){const m=window.innerWidth<=700;svg.setAttribute('viewBox',m?'160 0 660 440':'0 0 1000 440')}
+function fitView(){const tab=matchMedia('(min-width:701px) and (max-width:1400px) and (pointer:coarse) and (orientation:portrait)').matches;const m=window.innerWidth<=700||tab;svg.setAttribute('viewBox',m?'160 0 660 440':'0 0 1000 440')}
 window.addEventListener('resize',fitView);fitView();
 document.getElementById('play').onclick=()=>{playing=!playing;t0=performance.now()-MOVE/speed;from=null;ui()};
 document.getElementById('next').onclick=()=>{if(step<S[cur].steps.length-1)go(step+1,true)};
